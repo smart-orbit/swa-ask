@@ -136,12 +136,6 @@ Results are written to `eval_data/`:
 tensorboard --logdir tensorboard
 ```
 
-### 5. Run Tests
-
-```bash
-pytest
-```
-
 ---
 
 ## 📁 Output Structure
