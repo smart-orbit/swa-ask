@@ -69,16 +69,58 @@ SWA-ASK/
 
 ### 1. Environment Setup
 
-This project builds on [OrbitZoo](https://github.com/orbitzoo/orbit_zoo) as the
-underlying dynamics engine and RL framework. Please follow the
-**[OrbitZoo setup guide](https://github.com/orbitzoo/orbit_zoo#readme)** to
-install all dependencies (Python, orekit + JRE, NRLMSISE-00 data, etc.).
+SWA-ASK depends on [OrbitZoo](https://github.com/orbitzoo/orbit_zoo) for
+astrodynamics simulation (Orekit + JRE, NRLMSISE-00 atmosphere data, etc.).
+You **must** install OrbitZoo first.
 
-Once OrbitZoo is ready, install SWA-ASK itself:
+#### Step 1 — Install OrbitZoo
+
+Follow the **[OrbitZoo setup guide](https://github.com/orbitzoo/orbit_zoo#readme)**
+to configure the full environment, including:
+
+- Python ≥ 3.10
+- Java Runtime Environment (JRE)
+- Orekit Python bindings (`pip install orekit`)
+- NRLMSISE-00 data files
+- PyTorch (required by OrbitZoo's RL framework)
+
+#### Step 2 — Clone SWA-ASK
+
+```bash
+git clone https://github.com/smart-orbit/swa-ask.git
+cd swa-ask
+```
+
+#### Step 3 — Install SWA-ASK dependencies
+
+On top of OrbitZoo, SWA-ASK requires the following additional packages:
+
+| Package | Purpose |
+|---------|---------|
+| `stable-baselines3` | SAC algorithm & training utilities |
+| `gymnasium` | Environment API |
+| `tensorboard` | Training visualisation |
+| `tqdm` | Progress bar |
+
+Install everything at once:
 
 ```bash
 pip install -e ".[dev]"
 ```
+
+Or use the pinned requirements file:
+
+```bash
+pip install -r requirements.txt
+```
+
+#### Step 4 — Verify installation
+
+```bash
+pytest
+```
+
+If all tests pass, the environment is ready.
 
 ### 2. Training
 
