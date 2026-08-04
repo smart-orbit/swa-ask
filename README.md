@@ -4,6 +4,8 @@
   <strong>Space-Weather-Aware Autonomous LEO Station-Keeping via RL</strong>
 </p>
 
+> 📄 This is the official code repository for the paper *"Learning to Dance in the Storm: Space Weather-aware Autonomous Station-keeping of LEO Satellites"*.
+
 ---
 
 ## 📖 Overview
