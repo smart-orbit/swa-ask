@@ -30,43 +30,6 @@ space-weather conditions.
 
 ---
 
-## 🏗️ Project Structure
-
-```
-SWA-ASK/
-├── swa_ask/                      # Importable Python package
-│   ├── __init__.py
-│   ├── config.py                 # Spacecraft / env / reward / SAC parameters
-│   ├── callbacks.py              # Custom TensorBoard callback
-│   ├── train.py                  # SAC training logic
-│   ├── eval.py                   # Model evaluation logic
-│   └── envs/
-│       ├── __init__.py           # Lazy imports (orekit-free for tests)
-│       ├── core_env.py           # Core environment (OrbitZoo subclass)
-│       ├── hybrid_env.py         # SB3/Gymnasium wrapper + date switching
-│       └── utils.py              # Date-config parser (no orekit dependency)
-├── scripts/                      # CLI entry points & batch scripts
-│   └── train_all_modes.sh        # Batch-train all weather modes
-├── tests/                        # Unit tests
-│   ├── test_config.py
-│   ├── test_date_config.py
-│   ├── test_env.py
-│   └── test_reward.py
-├── data/                         # Date configuration (space-weather events)
-│   ├── date_config_train.txt
-│   └── date_config_eval.txt
-├── model/                        # Trained model weights (gitignored)
-├── tensorboard/                  # TensorBoard logs (gitignored)
-├── eval_data/                    # Evaluation results (gitignored)
-├── pyproject.toml                # Build config + ruff/black/isort/pytest
-├── requirements.txt              # Pinned dependencies
-├── CONTRIBUTING.md               # Contribution guidelines
-├── LICENSE
-└── README.md
-```
-
----
-
 ## 🚀 Quick Start
 
 ### 1. Environment Setup
@@ -242,6 +205,37 @@ All key parameters are centralised in `swa_ask/config.py`:
 | `da_rmse_m` | RMS semi-major axis deviation (metres) |
 | `fuel_per_hour_kg` | Fuel consumption rate (kg/h) |
 | `return_mean` | Mean episode return |
+
+---
+
+## 🏗️ Project Structure
+
+```
+SWA-ASK/
+├── swa_ask/                      # Importable Python package
+│   ├── __init__.py
+│   ├── config.py                 # Spacecraft / env / reward / SAC parameters
+│   ├── callbacks.py              # Custom TensorBoard callback
+│   ├── train.py                  # SAC training logic
+│   ├── eval.py                   # Model evaluation logic
+│   └── envs/
+│       ├── __init__.py           # Lazy imports (orekit-free for tests)
+│       ├── core_env.py           # Core environment (OrbitZoo subclass)
+│       ├── hybrid_env.py         # SB3/Gymnasium wrapper + date switching
+│       └── utils.py              # Date-config parser (no orekit dependency)
+├── scripts/                      # CLI entry points & batch scripts
+│   └── train_all_modes.sh        # Batch-train all weather modes
+├── data/                         # Date configuration (space-weather events)
+│   ├── date_config_train.txt
+│   └── date_config_eval.txt
+├── model/                        # Trained model weights (gitignored)
+├── tensorboard/                  # TensorBoard logs (gitignored)
+├── eval_data/                    # Evaluation results (gitignored)
+├── pyproject.toml                # Build config + ruff/black/isort/pytest
+├── requirements.txt              # Pinned dependencies
+├── LICENSE
+└── README.md
+```
 
 ---
 
