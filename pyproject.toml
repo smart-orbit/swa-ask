@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swa-ask"
+version = "0.1.0"
+description = "Learning to Dance in the Storm: Space Weather-aware Autonomous Station-keeping of LEO Satellites"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "SWA-ASK Contributors"},
+]
+keywords = [
+    "reinforcement-learning",
+    "satellite",
+    "station-keeping",
+    "space-weather",
+    "orekit",
+    "sac",
+    "leo",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "stable-baselines3>=2.1.0",
+    "gymnasium>=0.29.0",
+    "tensorboard>=2.14.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/smart-orbit/swa-ask"
+"Repository" = "https://github.com/smart-orbit/swa-ask"
+"Bug Tracker" = "https://github.com/smart-orbit/swa-ask/issues"
+
+# ---------------------------------------------------------------------------
+# setuptools — treat swa_ask/ as the package
+# ---------------------------------------------------------------------------
+[tool.setuptools.packages.find]
+include = ["swa_ask*"]
+
+# ---------------------------------------------------------------------------
+# Ruff — linting
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+# ---------------------------------------------------------------------------
+# Black — formatting
+# ---------------------------------------------------------------------------
+[tool.black]
+target-version = ["py310", "py311"]
+line-length = 100
+
+# ---------------------------------------------------------------------------
+# isort — import sorting
+# ---------------------------------------------------------------------------
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["swa_ask"]
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

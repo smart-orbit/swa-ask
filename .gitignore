@@ -1,0 +1,53 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ── Virtual environments ──
+venv/
+.venv/
+env/
+ENV/
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Model weights / training artifacts ──
+*.zip
+*.pth
+*.onnx
+model/
+tensorboard/
+eval_data/
+checkpoints_*/
+*.ckpt
+
+# ── 训练日志 ──
+logs/
+runs/
+tensorboard/
+trained_models/
+
+# ── 评估输出 ──
+eval_data/
+
+# ── Orekit 数据 (体积大，用户自行下载) ──
+**/orekit-data/
+**/orekit-data-1/
+
+# ── 备份文件 ──
+*——*
+*_backup*
+*_backup?.*

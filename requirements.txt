@@ -1,0 +1,18 @@
+# SWA-ASK dependencies
+#
+# The core simulation platform (orekit, NRLMSISE-00, dynamics engine) and
+# RL framework are provided by the OrbitZoo project. Please install
+# OrbitZoo first — see its README for full setup instructions.
+#
+# This file lists only the additional packages required by SWA-ASK on top
+# of OrbitZoo.
+
+# Reinforcement learning
+stable-baselines3>=2.1.0
+gymnasium>=0.29.0
+
+# Logging & visualization
+tensorboard>=2.14.0
+
+# Progress bar
+tqdm>=4.65.0
