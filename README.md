@@ -202,6 +202,11 @@ model/
 tensorboard/
 └── herrera_hybrid_sac_baseline_1/         # TB logs (SB3 auto-suffixes run number)
     └── events.out.tfevents.*
+
+eval_data/                                 # evaluation results (per mode)
+├── eval_summary_<mode>.json               # summary statistics
+├── episode_metrics_<mode>.csv             # per-episode metrics
+└── step_metrics_<mode>.csv                # per-step detailed metrics
 ```
 
 ---
