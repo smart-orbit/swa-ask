@@ -1,7 +1,7 @@
 # Learning to Dance in the Storm: Space Weather-aware Autonomous Station-keeping of LEO Satellites
 
 <p align="center">
-  <strong>Space-Weather-Aware Autonomous LEO Station-Keeping via RL</strong>
+  <strong>Space Weather-Aware Autonomous LEO Station-Keeping via RL</strong>
 </p>
 
 > 📄 This is the official code repository for the paper *"Learning to Dance in the Storm: Space Weather-aware Autonomous Station-keeping of LEO Satellites"*.
@@ -126,9 +126,24 @@ python -m swa_ask.eval \
 ```
 
 Results are written to `eval_data/`:
-- `eval_summary_<mode>.json` — summary statistics
-- `episode_metrics_<mode>.csv` — per-episode metrics
-- `step_metrics_<mode>.csv` — per-step detailed metrics
+
+- `eval_summary_<mode>.json` — summary statistics (mean/std across all episodes)
+- `episode_metrics_<mode>.csv` — per-episode metrics (one row per date)
+- `step_metrics_<mode>.csv` — per-step detailed metrics (one row per simulation timestep)
+
+Each episode corresponds to one space-weather event date from `date_config_eval.txt`.
+The step-level CSV records the full trajectory at every timestep, including orbital
+elements, atmospheric density, space-weather parameters, and fuel status:
+
+| Category | Fields | Description |
+|----------|--------|-------------|
+| Orbit elements | `a_m`, `a_km`, `e`, `i_rad`, `i_deg`, `pa_rad`, `raan_rad` | Semi-major axis, eccentricity, inclination, argument of perigee, RAAN |
+| Orbit deviation | `da_m` | Semi-major axis deviation from target (metres) |
+| Space weather | `f107`, `ap` | F10.7 solar flux and Ap geomagnetic index at each timestep |
+| Atmospheric density | `density_kg_m3` | NRLMSISE-00 density at spacecraft position |
+| Fuel | `fuel_kg`, `fuel_remaining_norm` | Remaining fuel (kg) and normalised fraction |
+| Action | `thrust_cmd`, `burn_ratio` | Thrust command and burn duty cycle |
+| Simulation | `episode`, `date`, `step`, `sim_time`, `reward`, `done` | Episode index, date, step number, epoch timestamp, reward, termination flag |
 
 ### 4. Visualise Training Curves
 
