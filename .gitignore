@@ -34,20 +34,20 @@ eval_data/
 checkpoints_*/
 *.ckpt
 
-# ── 训练日志 ──
+# ── logs ──
 logs/
 runs/
 tensorboard/
 trained_models/
 
-# ── 评估输出 ──
+# ── eval_output ──
 eval_data/
 
-# ── Orekit 数据 (体积大，用户自行下载) ──
+# ── Orekit data ──
 **/orekit-data/
 **/orekit-data-1/
 
-# ── 备份文件 ──
+# ── backup ──
 *——*
 *_backup*
 *_backup?.*
